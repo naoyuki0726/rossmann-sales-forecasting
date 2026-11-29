@@ -1,0 +1,14 @@
+# Kaggle competition input data: download separately after accepting rules.
+/data/*
+!/data/.gitkeep
+# Generated model results, figures, serialized fits.
+/results/*
+!/results/.gitkeep
+# Private local configuration and R/RStudio workspaces.
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+*.Rproj.user
+.DS_Store
+Thumbs.db
