@@ -17,6 +17,34 @@ VAR、VARX、正則化VARX (BigVAR) の性能を比較します。
   IQR / MAD / Min-Max は追加実験として実行可能。スケーリングの統計量は学習データのみから推定。
 - **評価指標**：テスト期間のRMSE。SalesとCustomersは単位が異なるため、RMSEは**別々に**比較する。
 
+## 分析結果
+
+2015年7月の27営業日を対象に、売上と来店客数の予測精度をRMSEで比較しました。RMSEは小さいほど予測精度が高いことを示します。
+
+| モデル | Sales RMSE | Customers RMSE |
+|---|---:|---:|
+| VAR | 476.25 | 33.40 |
+| VARX（Promo） | 395.65 | **32.91** |
+| VARX（曜日） | 450.08 | 35.26 |
+| VARX（Promo＋曜日） | **345.62** | 34.13 |
+| BigVAR（標準化なし） | 528.13 | 51.25 |
+| BigVAR（内生変数のみZ標準化） | 349.79 | 35.41 |
+| BigVAR（全変数Z標準化） | 354.45 | 36.52 |
+
+売上予測では、販促情報と曜日を外生変数として導入したVARXが最良の結果となり、VARと比較してSales RMSEが約27.4%改善しました。BigVARでは、内生変数のみをZスコア標準化した場合に、標準化なしと比べて予測精度が改善しました。
+
+### RMSEの比較
+
+![RMSE比較](docs/figures/rmse_comparison.png)
+
+### VARX：売上の実測値と予測値
+
+![VARX売上予測](docs/figures/VARX_Promo_Weekday_Sales.png)
+
+### BigVAR：売上の実測値と予測値
+
+![BigVAR売上予測](docs/figures/BigVAR_endog_z_p21_Sales.png)
+
 ## データと前処理
 
 | 項目 | 内容 |
@@ -123,8 +151,13 @@ BigVARの再帰予測には、同パッケージの`VARXLagCons`による説明�
 
 ## 使用技術
 
-R / `vars` / `BigVAR` / `ggplot2` / base R
+```r
+install.packages(c("vars", "BigVAR", "ggplot2", "tseries"))
+```
 
+```r
+source("run_all.R", encoding = "UTF-8")
+```
 ## データの出典と公開範囲
 
 Kaggleの `Rossmann Store Sales` データを利用しています。データの権利・利用条件は
